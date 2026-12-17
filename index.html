@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Reverse The Curse 体験版</title>
 
     <link rel="icon" href="images/moon.png" type="image/png">
@@ -58,9 +58,6 @@
             object-fit: cover;
             object-position: center;
             transform: scale(1.35);
-            /* ドット絵としてカクカクさせたい場合は以下の2行のコメントを外してください */
-            /* image-rendering: pixelated; */
-            /* image-rendering: crisp-edges; */
         }
 
         .moon-image {
@@ -69,9 +66,6 @@
             height: auto;
             top: 12%;
             left: 12%;
-            /* ドット絵としてカクカクさせたい場合は以下の2行のコメントを外してください */
-            /* image-rendering: pixelated; */
-            /* image-rendering: crisp-edges; */
             pointer-events: none;
             z-index: 1;
         }
@@ -1065,29 +1059,23 @@
     </div>
 
     <script>
-        // ウィンドウサイズに合わせて全体を自動スケーリングする関数
         function resizeGameContainer() {
             const container = document.getElementById('game-container');
             const baseWidth = 450;
             const baseHeight = 252;
             const winWidth = window.innerWidth;
             const winHeight = window.innerHeight;
-
-            // 画面に収まる最大スケールを計算し、少し余裕(98%)を持たせる
-            let scale = Math.min(winWidth / baseWidth, winHeight / baseHeight) * 0.98;
+            let scale = Math.min(winWidth / baseWidth, winHeight / baseHeight) * 0.90;
             container.style.transform = `scale(${scale})`;
         }
-        window.addEventListener('resize', resizeGameContainer);
         window.addEventListener('DOMContentLoaded', resizeGameContainer);
 
-        // 残っているシェイクアニメーション用クラスをすべて解除する関数
         function clearAllShakes() {
             document.querySelectorAll('.shake').forEach(el => {
                 el.classList.remove('shake');
             });
         }
 
-        // シェイクアニメーション終了時に自動でクラスを削除し、画面再表示時の再発を防ぐ
         document.addEventListener('animationend', (e) => {
             if (e.animationName === 'shake') {
                 e.target.classList.remove('shake');
