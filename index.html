@@ -4,16 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Reverse The Curse 体験版</title>
-  
+
     <link rel="icon" href="images/moon.png" type="image/png">
     <link rel="apple-touch-icon" href="images/moon.png">
-  
+
     <meta property="og:title" content="Reverse The Curse 体験版">
     <meta property="og:description" content="Web謎解きゲーム">
     <meta property="og:image" content="images/moon.png">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="images/moon.png">
-  
+
     <style>
         body {
             margin: 0;
@@ -26,7 +26,7 @@
             overflow: hidden;
             font-family: sans-serif;
         }
-  
+
         #game-container {
             position: relative;
             width: 450px;
@@ -40,7 +40,7 @@
             background-color: #000;
             transform-origin: center center;
         }
-  
+
         .bg-wrapper {
             position: absolute;
             width: 100%;
@@ -51,34 +51,36 @@
             align-items: center;
             background-color: #000;
         }
-  
+
         .bg-image {
             width: 100%;
             height: 100%;
             object-fit: cover;
             object-position: center;
             transform: scale(1.35);
-            image-rendering: pixelated;
-            image-rendering: crisp-edges;
+            /* ドット絵としてカクカクさせたい場合は以下の2行のコメントを外してください */
+            /* image-rendering: pixelated; */
+            /* image-rendering: crisp-edges; */
         }
-  
+
         .moon-image {
             position: absolute;
             width: 22%;
             height: auto;
             top: 12%;
             left: 12%;
-            image-rendering: pixelated;
-            image-rendering: crisp-edges;
+            /* ドット絵としてカクカクさせたい場合は以下の2行のコメントを外してください */
+            /* image-rendering: pixelated; */
+            /* image-rendering: crisp-edges; */
             pointer-events: none;
             z-index: 1;
         }
-  
+
         .moon-image.game-started {
             top: 8%;
             left: 70%;
         }
-  
+
         #fade-overlay {
             position: absolute;
             top: 0;
@@ -91,11 +93,11 @@
             transition: opacity 0.6s ease;
             z-index: 10;
         }
-  
+
         #fade-overlay.fade-in {
             opacity: 1;
         }
-  
+
         #notice-screen {
             position: absolute;
             top: 0;
@@ -114,19 +116,19 @@
             pointer-events: none;
             transition: opacity 0.6s ease;
         }
-  
+
         #notice-screen.show {
             opacity: 1;
             pointer-events: auto;
         }
-  
+
         .notice-text {
             color: #ffffff;
             font-size: 10.5px;
             line-height: 1.7;
             letter-spacing: 0.3px;
         }
-  
+
         #custom-modal {
             position: absolute;
             top: 0;
@@ -140,7 +142,7 @@
             z-index: 25;
             backdrop-filter: blur(2px);
         }
-  
+
         .modal-box {
             background: rgba(11, 15, 25, 0.95);
             border: 1px solid rgba(255, 255, 255, 0.3);
@@ -152,19 +154,19 @@
             max-width: 260px;
             box-shadow: 0 4px 12px rgba(0,0,0,0.8);
         }
-  
+
         .modal-text {
             font-size: 12px;
             margin-bottom: 12px;
             letter-spacing: 0.5px;
         }
-  
+
         .modal-buttons {
             display: flex;
             justify-content: center;
             gap: 12px;
         }
-  
+
         .modal-btn {
             background-color: rgba(31, 111, 235, 0.8);
             color: white;
@@ -176,15 +178,15 @@
             cursor: pointer;
             transition: transform 0.1s;
         }
-  
+
         .modal-btn.yes {
             background-color: rgba(215, 58, 73, 0.85);
         }
-  
+
         .modal-btn:hover {
             transform: scale(1.05);
         }
-  
+
         #story-box {
             position: absolute;
             bottom: 8px;
@@ -207,17 +209,17 @@
             justify-content: space-between;
             align-items: flex-end;
         }
-  
+
         #story-box.show {
             opacity: 1;
             pointer-events: auto;
         }
-  
+
         @keyframes bounce-down {
             0%, 100% { transform: translateY(0); }
             50% { transform: translateY(3px); }
         }
-  
+
         .story-indicator {
             font-size: 9px;
             color: #ffffff;
@@ -226,7 +228,7 @@
             font-weight: bold;
             text-shadow: 0 0 4px rgba(0,0,0,0.8);
         }
-  
+
         .screen {
             position: absolute;
             width: 100%;
@@ -239,11 +241,11 @@
             align-items: center;
             z-index: 2;
         }
-  
+
         .hidden {
             display: none !important;
         }
-  
+
         .title-overlay {
             text-align: center;
             display: flex;
@@ -252,7 +254,7 @@
             gap: 6px;
             margin-top: 18px;
         }
-  
+
         h1 {
             color: #ffffff;
             font-size: 24px;
@@ -260,7 +262,7 @@
             text-shadow: 2px 2px 4px #000;
             letter-spacing: 2px;
         }
-  
+
         .menu-buttons {
             display: flex;
             flex-direction: column;
@@ -268,7 +270,7 @@
             width: 40%;
             max-width: 130px;
         }
-  
+
         .menu-btn {
             background-color: rgba(35, 134, 54, 0.8);
             color: white;
@@ -282,12 +284,12 @@
             backdrop-filter: blur(2px);
             transition: background-color 0.2s, transform 0.1s;
         }
-  
+
         .menu-btn:hover {
             background-color: rgba(46, 160, 67, 0.95);
             transform: scale(1.03);
         }
-  
+
         .extra-btn {
             position: absolute;
             bottom: 8px;
@@ -305,12 +307,12 @@
             transition: background-color 0.2s, transform 0.1s;
             z-index: 3;
         }
-  
+
         .extra-btn:hover {
             background-color: rgba(56, 139, 253, 0.95);
             transform: scale(1.03);
         }
-  
+
         .select-content {
             width: 90%;
             display: flex;
@@ -325,20 +327,20 @@
             color: #ffffff;
             margin-top: 15px;
         }
-  
+
         .select-title {
             font-size: 14px;
             font-weight: bold;
             margin-bottom: 2px;
         }
-  
+
         .problem-list {
             display: flex;
             flex-wrap: wrap;
             gap: 6px;
             justify-content: center;
         }
-  
+
         .prob-select-btn {
             background-color: rgba(31, 111, 235, 0.8);
             color: white;
@@ -350,17 +352,17 @@
             cursor: pointer;
             transition: transform 0.1s, background-color 0.2s;
         }
-  
+
         .prob-select-btn:hover {
             background-color: rgba(56, 139, 253, 0.95);
             transform: scale(1.05);
         }
-  
+
         .prob-select-btn.cleared {
             background-color: rgba(110, 118, 129, 0.9) !important;
             border-color: rgba(255, 255, 255, 0.4);
         }
-  
+
         .problem-content {
             width: 88%;
             max-height: 88%;
@@ -379,17 +381,17 @@
             box-sizing: border-box;
             overflow-y: auto;
         }
-  
+
         .problem-content.cleared-effect {
             background: rgba(5, 7, 12, 0.95);
             border-color: rgba(46, 160, 67, 0.5);
         }
-  
+
         .small-char-1, .small-char-2 {
             font-size: 0.75em;
             vertical-align: baseline;
         }
-  
+
         .side-nav-btn {
             position: absolute;
             top: 50%;
@@ -406,15 +408,15 @@
             backdrop-filter: blur(2px);
             transition: background-color 0.2s, transform 0.1s;
         }
-  
+
         .side-nav-btn:hover {
             background: rgba(31, 111, 235, 0.8);
             transform: translateY(-50%) scale(1.05);
         }
-  
+
         #btn-prev { left: 10px; }
         #btn-next { right: 10px; }
-  
+
         .mode-switch-btn {
             position: absolute;
             top: 8px;
@@ -435,7 +437,7 @@
             background-color: rgba(139, 148, 158, 0.95);
             transform: scale(1.03);
         }
-  
+
         .music-screen-content {
             width: 88%;
             height: 85%;
@@ -453,7 +455,7 @@
             box-sizing: border-box;
             position: relative;
         }
-  
+
         .music-screen-content.song-detail-box {
             width: 92%;
             height: 82%;
@@ -462,7 +464,7 @@
             justify-content: flex-start;
             overflow: hidden;
         }
-  
+
         .song-tile {
             width: 70px;
             height: 70px;
@@ -489,13 +491,13 @@
             color: #fff;
             text-shadow: 0 1px 2px rgba(0,0,0,0.8);
         }
-  
+
         .song-locked {
             background: rgba(60, 60, 60, 0.6) !important;
             border-color: rgba(100, 100, 100, 0.4);
             cursor: not-allowed !important;
         }
-  
+
         .song-detail-container {
             display: flex;
             width: 100%;
@@ -534,7 +536,7 @@
             height: 100%;
             border: 0;
         }
-  
+
         .song-q10-pane {
             flex: 1;
             min-width: 0;
@@ -552,29 +554,29 @@
             border-radius: 4px;
             border: 1px solid transparent;
         }
-  
+
         .song-q10-pane .answer-box {
             width: 100%;
             max-width: 140px;
             gap: 4px;
         }
-  
+
         .song-q10-pane .answer-input {
             flex: 1;
             min-width: 0;
             width: auto;
         }
-  
+
         .song-q10-pane .answer-btn {
             flex-shrink: 0;
             white-space: nowrap;
         }
-  
+
         .song-q10-pane.cleared-effect {
             background: rgba(5, 7, 12, 0.95);
             border-color: rgba(46, 160, 67, 0.5);
         }
-  
+
         .link-icon-inline {
             display: inline-flex;
             align-items: center;
@@ -589,7 +591,7 @@
         .link-icon-inline:hover {
             color: #79c0ff;
         }
-  
+
         .tabs-container {
             display: flex;
             gap: 2px;
@@ -603,7 +605,7 @@
             position: relative;
             pointer-events: auto;
         }
-  
+
         .prob-tab {
             background-color: rgba(110, 118, 129, 0.85);
             color: white;
@@ -619,22 +621,22 @@
             pointer-events: auto;
             transition: transform 0.1s, background-color 0.2s;
         }
-  
+
         .prob-tab.cleared {
             background-color: rgba(31, 111, 235, 0.85);
         }
-  
+
         .prob-tab.green-tab {
             background-color: rgba(35, 134, 54, 0.9) !important;
             border-color: rgba(46, 160, 67, 0.6);
         }
-  
+
         .prob-tab.active {
             border-color: #ffeb3b;
             color: #ffeb3b;
             transform: translateY(-1px);
         }
-  
+
         .problem-header {
             width: 100%;
             display: flex;
@@ -645,7 +647,7 @@
             margin-bottom: 0px;
             position: relative;
         }
-  
+
         #tooltip-container {
             position: absolute;
             top: calc(100% + 4px);
@@ -665,7 +667,7 @@
             max-width: 240px;
             white-space: normal;
         }
-  
+
         #tooltip-container::after {
             content: "";
             position: absolute;
@@ -677,7 +679,7 @@
             border-right: 4px solid transparent;
             border-bottom: 5px solid #ffeb3b;
         }
-  
+
         .q8-tooltip {
             position: absolute;
             bottom: calc(100% + 6px);
@@ -696,7 +698,7 @@
             text-align: left;
             white-space: nowrap;
         }
-  
+
         .q8-tooltip::after {
             content: "";
             position: absolute;
@@ -708,13 +710,13 @@
             border-right: 4px solid transparent;
             border-top: 5px solid #ffeb3b;
         }
-  
+
         .q8-box-highlight {
             color: #ffeb3b !important;
             text-shadow: 0 0 4px rgba(255, 235, 59, 0.8);
             cursor: pointer;
         }
-  
+
         .underline-dashed {
             text-decoration: underline;
             text-decoration-style: dashed;
@@ -723,7 +725,7 @@
             cursor: pointer;
             color: #ffeb3b;
         }
-  
+
         .box-char {
             display: inline-flex;
             justify-content: center;
@@ -738,7 +740,7 @@
             margin: 0 2px;
             font-family: monospace;
         }
-  
+
         .circle-char {
             display: inline-flex;
             justify-content: center;
@@ -753,7 +755,7 @@
             margin: 0 2px;
             font-family: monospace;
         }
-  
+
         .q6-blank-slot {
             display: inline-block;
             width: 9px;
@@ -762,7 +764,7 @@
             vertical-align: middle;
             margin: 0 1px;
         }
-  
+
         .problem-body {
             display: flex;
             flex-direction: column;
@@ -773,11 +775,11 @@
             text-align: center;
             width: 100%;
         }
-  
+
         .riddle-row {
             letter-spacing: 0.5px;
         }
-  
+
         .dual-answer-box {
             display: flex;
             gap: 4px;
@@ -785,7 +787,7 @@
             justify-content: center;
             margin-top: 2px;
         }
-  
+
         .dual-input {
             padding: 1px;
             font-size: 11px;
@@ -801,7 +803,7 @@
             cursor: pointer;
             appearance: auto;
         }
-  
+
         .answer-box {
             display: flex;
             gap: 6px;
@@ -810,7 +812,7 @@
             justify-content: center;
             margin-top: 2px;
         }
-  
+
         .answer-input {
             padding: 2px 6px;
             font-size: 10.5px;
@@ -820,7 +822,7 @@
             width: 90px;
             background: rgba(255, 255, 255, 0.9);
         }
-  
+
         .answer-btn {
             background-color: #238636;
             color: white;
@@ -831,7 +833,7 @@
             border-radius: 4px;
             cursor: pointer;
         }
-  
+
         .cleared-badge {
             font-size: 8px;
             color: #51cf66;
@@ -840,7 +842,7 @@
             margin-top: 2px;
             margin-bottom: 2px;
         }
-  
+
         .back-btn {
             position: absolute;
             top: 8px;
@@ -855,11 +857,11 @@
             cursor: pointer;
             z-index: 3;
         }
-  
+
         .back-btn:hover {
             background-color: rgba(139, 148, 158, 0.9);
         }
-  
+
         .q3-wrapper {
             display: flex;
             justify-content: center;
@@ -869,14 +871,14 @@
             margin-top: 6px;
             margin-bottom: 4px;
         }
-  
+
         .q3-left {
             position: relative;
             width: 105px;
             height: 75px;
             font-size: 10px;
         }
-  
+
         .q3-right {
             display: flex;
             flex-direction: column;
@@ -888,7 +890,7 @@
             background: rgba(0, 0, 0, 0.3);
             text-align: left;
         }
-  
+
         @keyframes shake {
             0% { transform: translateX(0); }
             20% { transform: translateX(-4px); }
@@ -897,22 +899,22 @@
             80% { transform: translateX(4px); }
             100% { transform: translateX(0); }
         }
-  
+
         .shake {
             animation: shake 0.4s ease;
         }
     </style>
 </head>
 <body onclick="handleGlobalClick(event)">
-  
+
     <div id="game-container">
         <div class="bg-wrapper">
             <img src="images/background-1.png" alt="背景" class="bg-image" id="bg-element">
         </div>
         <img src="images/moon.png" alt="月" class="moon-image" id="moon-element">
-  
+
         <div id="fade-overlay"></div>
-  
+
         <div id="notice-screen">
             <div class="notice-text">
                 この作品はフィクションであり、<br>
@@ -920,7 +922,7 @@
                 ユリイ・カノン様の楽曲にて展開されているストーリーとは無関係です。
             </div>
         </div>
-  
+
         <div id="custom-modal" class="hidden">
             <div class="modal-box">
                 <div id="modal-message" class="modal-text">データをリセットしますか？</div>
@@ -933,12 +935,12 @@
                 </div>
             </div>
         </div>
-  
+
         <div id="story-box">
             <span id="story-text"></span>
             <span class="story-indicator">▼</span>
         </div>
-  
+
         <div id="title-screen" class="screen">
             <div class="title-overlay" id="title-overlay-box">
                 <h1>Reverse The Curse <span style="font-size: 0.6em; color: #ccc;">(体験版)</span></h1>
@@ -950,7 +952,7 @@
             </div>
             <button class="extra-btn" onclick="openProblemSelect()">先行問題</button>
         </div>
-  
+
         <div id="select-screen" class="screen hidden">
             <button class="back-btn" onclick="event.stopPropagation(); backToTitle()">戻る</button>
             <div class="select-content">
@@ -962,17 +964,17 @@
                 </div>
             </div>
         </div>
-  
+
         <div id="problem-screen" class="screen hidden">
             <button class="back-btn" onclick="event.stopPropagation(); backToSelect()">戻る</button>
             <button id="mode-switch-btn" class="mode-switch-btn hidden" onclick="event.stopPropagation(); toggleAppMode()">楽曲画面へ</button>
-  
+
             <button id="btn-prev" class="side-nav-btn" onclick="goPrev()">◁</button>
             <button id="btn-next" class="side-nav-btn" onclick="goNext()">▷</button>
-  
+
             <div id="problem-box" class="problem-content">
                 <div class="tabs-container hidden" id="tabs-container"></div>
-  
+
                 <div class="problem-header">
                     <div style="display: flex; align-items: center; gap: 4px;">
                         <span id="prob-title">問1</span>
@@ -983,19 +985,19 @@
                         </span>
                     </div>
                     <span id="prob-info">★★☆☆☆</span>
-  
+
                     <div id="tooltip-container" class="hidden" onclick="closeTooltip()">
                         <span id="tooltip-text"></span>
                     </div>
                 </div>
-  
+
                 <div class="problem-body" id="prob-text-container"></div>
-  
+
                 <div id="single-answer-box" class="answer-box">
                     <input type="text" id="user-answer" class="answer-input" placeholder="入力">
                     <button class="answer-btn" onclick="checkAnswer()">解答</button>
                 </div>
-  
+
                 <div id="dual-answer-box" class="answer-box hidden">
                     <div class="dual-answer-box">
                         <select id="user-answer-1" class="dual-input">
@@ -1016,25 +1018,25 @@
                     </div>
                     <button class="answer-btn" onclick="checkAnswer()">解答</button>
                 </div>
-  
+
                 <div id="cleared-badge" class="cleared-badge"></div>
             </div>
         </div>
-  
+
         <div id="music-screen" class="screen hidden">
             <button class="back-btn" onclick="event.stopPropagation(); backToSelect()">戻る</button>
             <button id="mode-switch-btn-2" class="mode-switch-btn hidden" onclick="event.stopPropagation(); toggleAppMode()">謎解き画面へ</button>
-  
+
             <div class="music-screen-content">
                 <div style="font-size: 11px; font-weight: bold; margin-bottom: 15px;">楽曲一覧</div>
                 <div id="song-list-container" style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;"></div>
             </div>
         </div>
-  
+
         <div id="song-detail-screen" class="screen hidden">
             <button class="back-btn" onclick="event.stopPropagation(); closeSongDetail()">戻る</button>
             <button id="mode-switch-btn-3" class="mode-switch-btn hidden" onclick="event.stopPropagation(); toggleAppMode()">謎解き画面へ</button>
-  
+
             <div class="music-screen-content song-detail-box">
                 <div style="font-size: 13px; font-weight: bold; margin-bottom: 1px;">逆転劇</div>
                 <div style="font-size: 7px; color: #aaa; margin-bottom: 3px; text-align: center; line-height: 1.25;">
@@ -1050,7 +1052,7 @@
                         <div style="font-weight: bold; margin-bottom: 2px; color: #ffeb3b;">問10</div>
                         <div style="font-size: 7.5px; color: #ccc; margin-bottom: 4px;">★☆☆☆☆ / 検索推奨</div>
                         <div style="font-size: 8.5px; margin-bottom: 6px; line-height: 1.4;">「問9の答え」の類義語を歌詞から探し、答えなさい。</div>
-  
+
                         <div class="answer-box" style="margin-top: 2px;">
                             <input type="text" id="q10-answer" class="answer-input" placeholder="漢字で入力">
                             <button class="answer-btn" onclick="checkQ10Answer()">解答</button>
@@ -1061,7 +1063,7 @@
             </div>
         </div>
     </div>
-  
+
     <script>
         // ウィンドウサイズに合わせて全体を自動スケーリングする関数
         function resizeGameContainer() {
@@ -1070,13 +1072,27 @@
             const baseHeight = 252;
             const winWidth = window.innerWidth;
             const winHeight = window.innerHeight;
-            
+
             // 画面に収まる最大スケールを計算し、少し余裕(98%)を持たせる
             let scale = Math.min(winWidth / baseWidth, winHeight / baseHeight) * 0.98;
             container.style.transform = `scale(${scale})`;
         }
         window.addEventListener('resize', resizeGameContainer);
         window.addEventListener('DOMContentLoaded', resizeGameContainer);
+
+        // 残っているシェイクアニメーション用クラスをすべて解除する関数
+        function clearAllShakes() {
+            document.querySelectorAll('.shake').forEach(el => {
+                el.classList.remove('shake');
+            });
+        }
+
+        // シェイクアニメーション終了時に自動でクラスを削除し、画面再表示時の再発を防ぐ
+        document.addEventListener('animationend', (e) => {
+            if (e.animationName === 'shake') {
+                e.target.classList.remove('shake');
+            }
+        });
 
         let currentProblem = 1;
         let mode = 'main';
@@ -1086,11 +1102,11 @@
         let isTyping = false;
         let currentFullText = "";
         let noticeTimer = null;
-  
+
         let mainClearedStatus = JSON.parse(localStorage.getItem('rtc_main_cleared')) || { 1: false, 2: false, 3: false, 4: false, 5: false, 6: false, 7: false, 8: false, 9: false, 10: false };
         let previewClearedStatus = JSON.parse(localStorage.getItem('rtc_preview_cleared')) || { 1: false, 2: false, 3: false };
         let tooltipsShown = JSON.parse(localStorage.getItem('rtc_tooltips_shown')) || { 1: false, 3: false, 8: false, 9: false };
-  
+
         const mainProblems = {
             1: {
                 title: "問1",
@@ -1370,7 +1386,7 @@
                 isDual: false
             }
         };
-  
+
         const previewProblems = {
             1: {
                 title: "先行問題 問1",
@@ -1438,7 +1454,7 @@
                 isDual: false
             }
         };
-  
+
         window.addEventListener('DOMContentLoaded', () => {
             document.getElementById('user-answer').addEventListener('keydown', (e) => {
                 if (e.key === 'Enter') { checkAnswer(); }
@@ -1447,7 +1463,7 @@
                 if (e.key === 'Enter') { checkQ10Answer(); }
             });
         });
-  
+
         window.addEventListener('keydown', (e) => {
             if (e.key === 'Enter') return;
             if (appMode === 'riddle' && mode === 'main' && !document.getElementById('problem-screen').classList.contains('hidden')) {
@@ -1457,7 +1473,7 @@
                 }
             }
         });
-  
+
         function updateModeSwitchVisibility() {
             const switches = document.querySelectorAll('.mode-switch-btn');
             const canShow = (mode === 'main' && mainClearedStatus[9]);
@@ -1466,9 +1482,10 @@
                 else btn.classList.add('hidden');
             });
         }
-  
+
         function toggleAppMode() {
             if (!mainClearedStatus[9]) return;
+            clearAllShakes();
             if (appMode === 'riddle') {
                 appMode = 'music';
                 document.getElementById('problem-screen').classList.add('hidden');
@@ -1483,7 +1500,7 @@
             }
             updateModeSwitchVisibility();
         }
-  
+
         function updateMusicScreen() {
             const container = document.getElementById('song-list-container');
             const isUnlocked = mainClearedStatus[9];
@@ -1493,7 +1510,7 @@
                 container.innerHTML = `<div class="song-tile song-locked"><div class="song-tile-title" style="color: #aaa;">？？？</div><div style="font-size: 7px; color: #888; margin-top: 2px;">(問9クリアで解放)</div></div>`;
             }
         }
-  
+
         function updateQ10Status() {
             const pane = document.getElementById('q10-pane-content');
             const badge = document.getElementById('q10-cleared-badge');
@@ -1505,7 +1522,7 @@
                 badge.innerText = "";
             }
         }
-  
+
         function checkQ10Answer() {
             const input = document.getElementById('q10-answer').value.trim();
             if (input === "") return;
@@ -1514,21 +1531,22 @@
                 document.getElementById('q10-pane-content').classList.add('cleared-effect');
                 mainClearedStatus[10] = true;
                 localStorage.setItem('rtc_main_cleared', JSON.stringify(mainClearedStatus));
-  
+
                 setTimeout(() => {
                     const fade = document.getElementById('fade-overlay');
                     const noticeScreen = document.getElementById('notice-screen');
                     const noticeText = noticeScreen.querySelector('.notice-text');
-  
+
                     fade.classList.add('fade-in');
                     setTimeout(() => {
                         noticeText.innerHTML = "これにて体験版は終了となります。<br>完成版をお待ちください！";
                         noticeScreen.classList.add('show');
                         fade.classList.remove('fade-in');
-  
+
                         setTimeout(() => {
                             fade.classList.add('fade-in');
                             setTimeout(() => {
+                                clearAllShakes();
                                 noticeScreen.classList.remove('show');
                                 document.getElementById('song-detail-screen').classList.add('hidden');
                                 document.getElementById('bg-element').src = 'images/background-1.png';
@@ -1549,25 +1567,28 @@
                 pane.classList.add('shake');
             }
         }
-  
+
         function openSongDetail() {
             if (!mainClearedStatus[9]) return;
+            clearAllShakes();
             document.getElementById('music-screen').classList.add('hidden');
             document.getElementById('song-detail-screen').classList.remove('hidden');
             updateQ10Status();
             updateModeSwitchVisibility();
         }
-  
+
         function closeSongDetail() {
+            clearAllShakes();
             document.getElementById('song-detail-screen').classList.add('hidden');
             document.getElementById('music-screen').classList.remove('hidden');
             updateMusicScreen();
             updateModeSwitchVisibility();
         }
-  
+
         function openSongDetailFromLink(event) {
             event.stopPropagation();
             if (!mainClearedStatus[9]) return;
+            clearAllShakes();
             appMode = 'music';
             document.getElementById('problem-screen').classList.add('hidden');
             document.getElementById('music-screen').classList.add('hidden');
@@ -1575,7 +1596,7 @@
             updateQ10Status();
             updateModeSwitchVisibility();
         }
-  
+
         function typeText(text) {
             currentFullText = text;
             const target = document.getElementById('story-text');
@@ -1593,7 +1614,7 @@
                 }
             }, 40);
         }
-  
+
         function startGame() {
             const hasMainData = Object.values(mainClearedStatus).some(Boolean);
             if (hasMainData) {
@@ -1605,7 +1626,7 @@
             }
             proceedStartGame();
         }
-  
+
         function confirmReset(isYes) {
             document.getElementById('custom-modal').classList.add('hidden');
             if (isYes) {
@@ -1618,8 +1639,9 @@
                 proceedStartGame();
             }
         }
-  
+
         function proceedStartGame() {
+            clearAllShakes();
             mode = 'main';
             appMode = 'riddle';
             document.getElementById('title-screen').classList.add('hidden');
@@ -1628,7 +1650,7 @@
             if (noticeTimer) clearTimeout(noticeTimer);
             noticeTimer = setTimeout(() => { closeNotice(); }, 4500);
         }
-  
+
         function closeNotice() {
             if (noticeTimer) clearTimeout(noticeTimer);
             document.getElementById('notice-screen').classList.remove('show');
@@ -1645,11 +1667,11 @@
                 }, 300);
             }, 600);
         }
-  
+
         function closeModal() {
             document.getElementById('custom-modal').classList.add('hidden');
         }
-  
+
         function handleGlobalClick(event) {
             if ((storyStep >= 1 && storyStep <= 3) || (storyStep >= 10 && storyStep <= 11) || storyStep === 20 || (storyStep >= 30 && storyStep <= 31)) {
                 if (event.target.closest('button') || event.target.closest('input') || event.target.closest('select') || event.target.closest('#custom-modal')) {
@@ -1658,7 +1680,7 @@
                 advanceStory();
             }
         }
-  
+
         function advanceStory() {
             if (isTyping) {
                 clearInterval(typingTimer);
@@ -1696,7 +1718,7 @@
                 loadProblem(9);
             }
         }
-  
+
         function loadGame() {
             mode = 'main';
             appMode = 'riddle';
@@ -1707,6 +1729,7 @@
                 void titleBox.offsetWidth;
                 titleBox.classList.add('shake');
             } else {
+                clearAllShakes();
                 document.getElementById('bg-element').src = 'images/background-2.png';
                 document.getElementById('moon-element').classList.add('game-started');
                 let targetNum = 1;
@@ -1719,7 +1742,7 @@
                 loadProblem(targetNum);
             }
         }
-  
+
         function postX() {
             const titleBox = document.getElementById('title-overlay-box');
             titleBox.classList.remove('shake');
@@ -1730,30 +1753,29 @@
             document.getElementById('modal-alert-btns').classList.remove('hidden');
             document.getElementById('custom-modal').classList.remove('hidden');
         }
-  
+
         function openProblemSelect() {
+            clearAllShakes();
             document.getElementById('title-screen').classList.add('hidden');
             document.getElementById('story-box').classList.remove('show');
             document.getElementById('select-screen').classList.remove('hidden');
             updatePreviewSelectButtons();
         }
-  
+
         function backToTitle() {
+            clearAllShakes();
             document.getElementById('select-screen').classList.add('hidden');
             document.getElementById('problem-screen').classList.add('hidden');
             document.getElementById('music-screen').classList.add('hidden');
             document.getElementById('song-detail-screen').classList.add('hidden');
             document.getElementById('title-screen').classList.remove('hidden');
-            document.getElementById('prob-text-container').classList.remove('shake');
-            document.getElementById('problem-box').classList.remove('shake');
         }
-  
+
         function backToSelect() {
+            clearAllShakes();
             document.getElementById('problem-screen').classList.add('hidden');
             document.getElementById('music-screen').classList.add('hidden');
             document.getElementById('song-detail-screen').classList.add('hidden');
-            document.getElementById('prob-text-container').classList.remove('shake');
-            document.getElementById('problem-box').classList.remove('shake');
             if (mode === 'preview') {
                 document.getElementById('select-screen').classList.remove('hidden');
                 updatePreviewSelectButtons();
@@ -1763,7 +1785,7 @@
                 document.getElementById('title-screen').classList.remove('hidden');
             }
         }
-  
+
         function updatePreviewSelectButtons() {
             for (let i = 1; i <= 3; i++) {
                 const btn = document.getElementById(`btn-p${i}`);
@@ -1771,7 +1793,7 @@
                 else btn.classList.remove('cleared');
             }
         }
-  
+
         function closeTooltip() {
             const tooltipContainer = document.getElementById('tooltip-container');
             const probInfo = document.getElementById('prob-info');
@@ -1783,7 +1805,7 @@
                 localStorage.setItem('rtc_tooltips_shown', JSON.stringify(tooltipsShown));
             }
         }
-  
+
         function closeQ8Tooltip() {
             const q8Tooltip = document.getElementById('q8-tooltip-container');
             const q8BoxA = document.getElementById('q8-box-a');
@@ -1795,7 +1817,7 @@
             tooltipsShown[8] = true;
             localStorage.setItem('rtc_tooltips_shown', JSON.stringify(tooltipsShown));
         }
-  
+
         function closeQ9Tooltip() {
             const q9Tooltip = document.getElementById('q9-tooltip-container');
             const q9BoxSheep = document.getElementById('q9-box-sheep');
@@ -1807,53 +1829,52 @@
             tooltipsShown[9] = true;
             localStorage.setItem('rtc_tooltips_shown', JSON.stringify(tooltipsShown));
         }
-  
+
         function goPrev() {
             if (mode === 'preview') return;
             let next = currentProblem - 1;
             if (next < 1) next = 1;
             loadProblem(next);
         }
-  
+
         function goNext() {
             if (mode === 'preview') return;
             let next = currentProblem + 1;
             if (next > 9) next = 9;
             loadProblem(next);
         }
-  
+
         function loadPreviewProblem(num) {
+            clearAllShakes();
             mode = 'preview';
             currentProblem = num;
             const p = previewProblems[num];
             document.getElementById('prob-title').innerText = p.title;
             document.getElementById('prob-info').innerText = p.info;
             document.getElementById('q4-5-link-area').classList.add('hidden');
-  
+
             const tooltipContainer = document.getElementById('tooltip-container');
             const probInfo = document.getElementById('prob-info');
             if (tooltipContainer) tooltipContainer.classList.add('hidden');
             if (probInfo) probInfo.classList.remove('underline-dashed');
-  
+
             const tabsContainer = document.getElementById('tabs-container');
             const btnPrev = document.getElementById('btn-prev');
             const btnNext = document.getElementById('btn-next');
             tabsContainer.classList.add('hidden');
             btnPrev.classList.add('hidden');
             btnNext.classList.add('hidden');
-  
+
             let html = p.isCustom ? p.lines.join("") : p.lines.map(line => `<div class="riddle-row">${line}</div>`).join("");
             document.getElementById('prob-text-container').innerHTML = html;
-  
+
             document.getElementById('single-answer-box').classList.remove('hidden');
             document.getElementById('dual-answer-box').classList.add('hidden');
-  
+
             const inputField = document.getElementById('user-answer');
             inputField.value = "";
             inputField.placeholder = p.placeholder;
-            document.getElementById('prob-text-container').classList.remove('shake');
-            document.getElementById('problem-box').classList.remove('shake');
-  
+
             const probBox = document.getElementById('problem-box');
             const clearedBadge = document.getElementById('cleared-badge');
             if (previewClearedStatus[num]) {
@@ -1863,45 +1884,46 @@
                 probBox.classList.remove('cleared-effect');
                 clearedBadge.innerText = "";
             }
-  
+
             document.getElementById('title-screen').classList.add('hidden');
             document.getElementById('select-screen').classList.add('hidden');
             document.getElementById('problem-screen').classList.remove('hidden');
             updateModeSwitchVisibility();
         }
-  
+
         function loadProblem(num) {
+            clearAllShakes();
             mode = 'main';
             currentProblem = num;
             const p = mainProblems[num];
             const probInfo = document.getElementById('prob-info');
             const tooltipContainer = document.getElementById('tooltip-container');
             const tooltipText = document.getElementById('tooltip-text');
-  
+
             document.getElementById('prob-title').innerText = p.title;
             probInfo.innerText = p.info;
-  
+
             const linkArea = document.getElementById('q4-5-link-area');
             if ((num === 4 || num === 5) && mainClearedStatus[9]) {
                 linkArea.classList.remove('hidden');
             } else {
                 linkArea.classList.add('hidden');
             }
-  
+
             tooltipContainer.classList.add('hidden');
             probInfo.classList.remove('underline-dashed');
-  
+
             const tabsContainer = document.getElementById('tabs-container');
             const btnPrev = document.getElementById('btn-prev');
             const btnNext = document.getElementById('btn-next');
-  
+
             if (mainClearedStatus[8]) {
                 tabsContainer.classList.remove('hidden');
                 btnPrev.classList.remove('hidden');
                 btnNext.classList.remove('hidden');
                 btnPrev.style.visibility = (num === 1) ? 'hidden' : 'visible';
                 btnNext.style.visibility = (num === 9) ? 'hidden' : 'visible';
-  
+
                 let tabsHtml = "";
                 for (let i = 1; i <= 9; i++) {
                     const isCleared = mainClearedStatus[i];
@@ -1917,17 +1939,17 @@
                 tabsContainer.classList.add('hidden');
                 btnPrev.classList.remove('hidden');
                 btnNext.classList.remove('hidden');
-  
+
                 if (num === 1 || num === 5) btnPrev.style.visibility = 'hidden';
                 else btnPrev.style.visibility = 'visible';
-  
+
                 if (num === 4 || num === 8 || !mainClearedStatus[num]) btnNext.style.visibility = 'hidden';
                 else btnNext.style.visibility = 'visible';
             }
-  
+
             let html = p.isCustom ? p.lines.join("<br>") : p.lines.map(line => `<div class="riddle-row">${line}</div>`).join("");
             document.getElementById('prob-text-container').innerHTML = html;
-  
+
             if (num === 1 && !tooltipsShown[1]) {
                 tooltipText.innerHTML = "※これは問題の難易度です。<br><span style='font-size:6.5px; opacity:0.8;'>(タップして閉じる)</span>";
                 tooltipContainer.classList.remove('hidden');
@@ -1975,7 +1997,7 @@
                     }
                 }
             }
-  
+
             if (p.isDual) {
                 document.getElementById('single-answer-box').classList.add('hidden');
                 document.getElementById('dual-answer-box').classList.remove('hidden');
@@ -1988,12 +2010,10 @@
                 inputField.value = "";
                 inputField.placeholder = p.placeholder;
             }
-  
-            document.getElementById('prob-text-container').classList.remove('shake');
-            document.getElementById('problem-box').classList.remove('shake');
+
             const probBox = document.getElementById('problem-box');
             const clearedBadge = document.getElementById('cleared-badge');
-  
+
             if (mainClearedStatus[num]) {
                 probBox.classList.add('cleared-effect');
                 clearedBadge.innerText = "クリア済み";
@@ -2001,20 +2021,20 @@
                 probBox.classList.remove('cleared-effect');
                 clearedBadge.innerText = "";
             }
-  
+
             document.getElementById('title-screen').classList.add('hidden');
             document.getElementById('select-screen').classList.add('hidden');
             document.getElementById('problem-screen').classList.remove('hidden');
             updateModeSwitchVisibility();
         }
-  
+
         function checkAnswer() {
             const p = (mode === 'preview') ? previewProblems[currentProblem] : mainProblems[currentProblem];
             const probTextContainer = document.getElementById('prob-text-container');
             const clearedBadge = document.getElementById('cleared-badge');
             let isCorrect = false;
             let wasAlreadyCleared = mode === 'preview' ? previewClearedStatus[currentProblem] : mainClearedStatus[currentProblem];
-  
+
             if (p.isDual) {
                 let ans1 = document.getElementById('user-answer-1').value;
                 let ans2 = document.getElementById('user-answer-2').value;
@@ -2026,18 +2046,18 @@
                 ans = ans.toUpperCase().replace(/ー/g, '');
                 isCorrect = p.answers.some(correct => ans === correct.toUpperCase().replace(/ー/g, ''));
             }
-  
+
             if (isCorrect) {
                 clearedBadge.innerText = "クリア済み";
                 document.getElementById('problem-box').classList.add('cleared-effect');
-  
+
                 if (mode === 'preview') {
                     previewClearedStatus[currentProblem] = true;
                     localStorage.setItem('rtc_preview_cleared', JSON.stringify(previewClearedStatus));
                 } else {
                     mainClearedStatus[currentProblem] = true;
                     localStorage.setItem('rtc_main_cleared', JSON.stringify(mainClearedStatus));
-  
+
                     if (mainClearedStatus[8]) {
                         const tabsContainer = document.getElementById('tabs-container');
                         let tabsHtml = "";
@@ -2054,7 +2074,7 @@
                             document.getElementById('btn-next').style.visibility = 'visible';
                         }
                     }
-  
+
                     if (!wasAlreadyCleared) {
                         if (currentProblem === 4) {
                             setTimeout(() => {
