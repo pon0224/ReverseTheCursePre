@@ -236,6 +236,11 @@
             z-index: 2;
         }
 
+        #problem-screen {
+            padding: 30px 0 6px 0;
+            box-sizing: border-box;
+        }
+
         .hidden {
             display: none !important;
         }
@@ -359,7 +364,7 @@
 
         .problem-content {
             width: 88%;
-            max-height: 88%;
+            max-height: 100%;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -371,9 +376,32 @@
             border: 1px solid rgba(255, 255, 255, 0.2);
             color: #ffffff;
             transition: background-color 0.5s;
-            margin-top: 15px;
+            margin-top: 0;
             box-sizing: border-box;
+            overflow: hidden;
+            position: relative;
+            z-index: 4;
+        }
+
+        .problem-scroll-area {
+            width: 100%;
+            flex: 1 1 auto;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
             overflow-y: auto;
+            overflow-x: hidden;
+            box-sizing: border-box;
+            position: relative;
+            z-index: 1;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(255, 255, 255, 0.35) transparent;
+        }
+
+        .problem-scroll-area > * {
+            flex-shrink: 0;
         }
 
         .problem-content.cleared-effect {
@@ -644,11 +672,13 @@
             gap: 2px;
             justify-content: center;
             width: 100%;
+            flex-shrink: 0;
             margin-bottom: 2px;
             border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            padding-top: 2px;
             padding-bottom: 3px;
             flex-wrap: wrap;
-            z-index: 5;
+            z-index: 10;
             position: relative;
             pointer-events: auto;
         }
@@ -906,7 +936,7 @@
             font-weight: bold;
             border-radius: 4px;
             cursor: pointer;
-            z-index: 3;
+            z-index: 10;
         }
 
         .back-btn:hover {
@@ -1029,51 +1059,53 @@
             <div id="problem-box" class="problem-content">
                 <div class="tabs-container hidden" id="tabs-container"></div>
 
-                <div class="problem-header">
-                    <div style="display: flex; align-items: center; gap: 4px;">
-                        <span id="prob-title">問1</span>
-                        <span id="q4-5-link-area" class="hidden">
-                            <span class="link-icon-inline" onclick="openSongDetailFromLink(event)">
-                                <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle;"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>逆転劇
+                <div class="problem-scroll-area" id="problem-scroll-area">
+                    <div class="problem-header">
+                        <div style="display: flex; align-items: center; gap: 4px;">
+                            <span id="prob-title">問1</span>
+                            <span id="q4-5-link-area" class="hidden">
+                                <span class="link-icon-inline" onclick="openSongDetailFromLink(event)">
+                                    <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle;"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>逆転劇
+                                </span>
                             </span>
-                        </span>
+                        </div>
+                        <span id="prob-info">★★☆☆☆</span>
+
+                        <div id="tooltip-container" class="hidden" onclick="closeTooltip()">
+                            <span id="tooltip-text"></span>
+                        </div>
                     </div>
-                    <span id="prob-info">★★☆☆☆</span>
 
-                    <div id="tooltip-container" class="hidden" onclick="closeTooltip()">
-                        <span id="tooltip-text"></span>
+                    <div class="problem-body" id="prob-text-container"></div>
+
+                    <div id="single-answer-box" class="answer-box">
+                        <input type="text" id="user-answer" class="answer-input" placeholder="入力">
+                        <button class="answer-btn" onclick="checkAnswer()">解答</button>
                     </div>
-                </div>
 
-                <div class="problem-body" id="prob-text-container"></div>
-
-                <div id="single-answer-box" class="answer-box">
-                    <input type="text" id="user-answer" class="answer-input" placeholder="入力">
-                    <button class="answer-btn" onclick="checkAnswer()">解答</button>
-                </div>
-
-                <div id="dual-answer-box" class="answer-box hidden">
-                    <div class="dual-answer-box">
-                        <select id="user-answer-1" class="dual-input">
-                            <option value="" selected disabled></option>
-                            <option value="A">A</option>
-                            <option value="B">B</option>
-                            <option value="C">C</option>
-                            <option value="D">D</option>
-                        </select>
-                        <span style="color:white; font-size: 10px;"> と </span>
-                        <select id="user-answer-2" class="dual-input">
-                            <option value="" selected disabled></option>
-                            <option value="A">A</option>
-                            <option value="B">B</option>
-                            <option value="C">C</option>
-                            <option value="D">D</option>
-                        </select>
+                    <div id="dual-answer-box" class="answer-box hidden">
+                        <div class="dual-answer-box">
+                            <select id="user-answer-1" class="dual-input">
+                                <option value="" selected disabled></option>
+                                <option value="A">A</option>
+                                <option value="B">B</option>
+                                <option value="C">C</option>
+                                <option value="D">D</option>
+                            </select>
+                            <span style="color:white; font-size: 10px;"> と </span>
+                            <select id="user-answer-2" class="dual-input">
+                                <option value="" selected disabled></option>
+                                <option value="A">A</option>
+                                <option value="B">B</option>
+                                <option value="C">C</option>
+                                <option value="D">D</option>
+                            </select>
+                        </div>
+                        <button class="answer-btn" onclick="checkAnswer()">解答</button>
                     </div>
-                    <button class="answer-btn" onclick="checkAnswer()">解答</button>
-                </div>
 
-                <div id="cleared-badge" class="cleared-badge"></div>
+                    <div id="cleared-badge" class="cleared-badge"></div>
+                </div>
             </div>
         </div>
 
@@ -1522,6 +1554,25 @@
             }
         });
 
+        function renderTabs() {
+            const tabsContainer = document.getElementById('tabs-container');
+            tabsContainer.innerHTML = '';
+            for (let i = 1; i <= 9; i++) {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'prob-tab';
+                if (mainClearedStatus[i]) btn.classList.add('cleared');
+                if ((i === 4 || i === 5) && mainClearedStatus[9]) btn.classList.add('green-tab');
+                if (i === currentProblem) btn.classList.add('active');
+                btn.textContent = `問${i}`;
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    loadProblem(i);
+                });
+                tabsContainer.appendChild(btn);
+            }
+        }
+
         function closeSongTooltip() {
             const songTooltip = document.getElementById('song-tooltip');
             const modeSwitchBtn = document.getElementById('mode-switch-btn');
@@ -1961,6 +2012,9 @@
                 clearedBadge.innerText = "";
             }
 
+            const scrollArea = document.getElementById('problem-scroll-area');
+            if (scrollArea) scrollArea.scrollTop = 0;
+
             document.getElementById('title-screen').classList.add('hidden');
             document.getElementById('select-screen').classList.add('hidden');
             document.getElementById('problem-screen').classList.remove('hidden');
@@ -2000,17 +2054,7 @@
                 btnPrev.style.visibility = (num === 1) ? 'hidden' : 'visible';
                 btnNext.style.visibility = (num === 9) ? 'hidden' : 'visible';
 
-                let tabsHtml = "";
-                for (let i = 1; i <= 9; i++) {
-                    const isCleared = mainClearedStatus[i];
-                    const isActive = (i === currentProblem) ? 'active' : '';
-                    let clearedClass = isCleared ? 'cleared' : '';
-                    if ((i === 4 || i === 5) && mainClearedStatus[9]) {
-                        clearedClass += ' green-tab';
-                    }
-                    tabsHtml += `<button type="button" class="prob-tab ${clearedClass} isActive"onclick="event.stopPropagation();loadProblem({i})">問${i}</button>`;
-                }
-                tabsContainer.innerHTML = tabsHtml;
+                renderTabs();
             } else {
                 tabsContainer.classList.add('hidden');
                 btnPrev.classList.remove('hidden');
@@ -2098,6 +2142,9 @@
                 clearedBadge.innerText = "";
             }
 
+            const scrollArea = document.getElementById('problem-scroll-area');
+            if (scrollArea) scrollArea.scrollTop = 0;
+
             document.getElementById('title-screen').classList.add('hidden');
             document.getElementById('select-screen').classList.add('hidden');
             document.getElementById('problem-screen').classList.remove('hidden');
@@ -2135,16 +2182,7 @@
                     localStorage.setItem('rtc_main_cleared', JSON.stringify(mainClearedStatus));
 
                     if (mainClearedStatus[8]) {
-                        const tabsContainer = document.getElementById('tabs-container');
-                        let tabsHtml = "";
-                        for (let i = 1; i <= 9; i++) {
-                            const isCleared = mainClearedStatus[i];
-                            const isActive = (i === currentProblem) ? 'active' : '';
-                            let clearedClass = isCleared ? 'cleared' : '';
-                            if ((i === 4 || i === 5) && mainClearedStatus[9]) clearedClass += ' green-tab';
-                            tabsHtml += `<button type="button" class="prob-tab ${clearedClass} isActive"onclick="event.stopPropagation();loadProblem({i})">問${i}</button>`;
-                        }
-                        tabsContainer.innerHTML = tabsHtml;
+                        renderTabs();
                     } else {
                         if (currentProblem !== 4 && currentProblem !== 8) {
                             document.getElementById('btn-next').style.visibility = 'visible';
